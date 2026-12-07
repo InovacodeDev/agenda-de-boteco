@@ -1,0 +1,13 @@
+Este aplicativo é o painel de gestão para donos de bares e estabelecimentos parceiros do Agenda de Boteco.
+
+Para testar como revisor:
+1. Na aba "Entrar", informe o e-mail e a senha fornecidos acima e toque em "Entrar".
+2. Você acessará diretamente um estabelecimento de demonstração com Dashboard, Eventos, Artistas, Perfil do bar e Configurações.
+3. Também é possível criar uma conta nova pela aba "Criar conta" (verificação por código no e-mail, Google ou Sign in with Apple).
+
+PERMISSÕES:
+- Fotos: solicitada apenas quando o dono toca para enviar capa, logo ou foto do cardápio.
+- Notificações push: opcional, controlada nas configurações do painel.
+- Exclusão de conta: disponível dentro do app em Configurações → Excluir conta.
+
+O app é gratuito, sem anúncios e sem compras no app.

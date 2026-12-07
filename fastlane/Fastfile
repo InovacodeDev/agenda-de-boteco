@@ -1,0 +1,126 @@
+default_platform(:ios)
+
+def sync_store_assets!
+  sh("node", "../scripts/store/sync-fastlane-assets.mjs")
+end
+
+def require_env!(name)
+  value = ENV[name].to_s.strip
+  UI.user_error!("Variável de ambiente obrigatória ausente: #{name}") if value.empty?
+  value
+end
+
+def asc_api_key
+  app_store_connect_api_key(
+    key_id: require_env!("ASC_KEY_ID"),
+    issuer_id: require_env!("ASC_ISSUER_ID"),
+    key_filepath: require_env!("ASC_KEY_FILEPATH"),
+    in_house: false
+  )
+end
+
+platform :android do
+  desc "Envia textos, ícone, gráfico de destaque e screenshots do Agenda de Boteco (com.agenda.boteco)"
+  lane :upload_consumer do
+    sync_store_assets!
+    upload_to_play_store(
+      package_name: "com.agenda.boteco",
+      json_key: require_env!("GOOGLE_PLAY_JSON_KEY_FILE"),
+      metadata_path: "fastlane/metadata/mobile/android",
+      track: ENV.fetch("PLAY_TRACK", "internal"),
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: false,
+      skip_upload_images: false,
+      skip_upload_screenshots: false
+    )
+  end
+
+  desc "Envia textos, ícone, gráfico de destaque e screenshots do Bares - Agenda de Boteco (com.agenda.boteco.client)"
+  lane :upload_client do
+    sync_store_assets!
+    upload_to_play_store(
+      package_name: "com.agenda.boteco.client",
+      json_key: require_env!("GOOGLE_PLAY_JSON_KEY_FILE"),
+      metadata_path: "fastlane/metadata/mobile-client/android",
+      track: ENV.fetch("PLAY_TRACK", "internal"),
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: false,
+      skip_upload_images: false,
+      skip_upload_screenshots: false
+    )
+  end
+
+  desc "Envia ficha completa dos 2 apps na Google Play"
+  lane :upload_all do
+    upload_consumer
+    upload_client
+  end
+end
+
+platform :ios do
+  desc "Envia textos e screenshots do Agenda de Boteco (com.agenda.boteco) para a App Store Connect"
+  lane :upload_consumer do
+    sync_store_assets!
+    upload_to_app_store(
+      api_key: asc_api_key,
+      app_identifier: "com.agenda.boteco",
+      metadata_path: "fastlane/metadata/mobile/ios",
+      screenshots_path: "fastlane/screenshots/mobile",
+      primary_category: "FOOD_AND_DRINK",
+      secondary_category: "LIFESTYLE",
+      copyright: "2026 Inovacode",
+      app_review_information: {
+        first_name: ENV.fetch("REVIEW_FIRST_NAME", "Equipe"),
+        last_name: ENV.fetch("REVIEW_LAST_NAME", "Inovacode"),
+        phone_number: require_env!("REVIEW_PHONE"),
+        email_address: ENV.fetch("REVIEW_EMAIL", "contato@inovacode.dev"),
+        demo_user: "teste@gmail.com",
+        demo_password: "123456",
+        notes: File.read("metadata/mobile/ios/review_notes.txt")
+      },
+      skip_binary_upload: true,
+      skip_metadata: false,
+      skip_screenshots: false,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      force: true
+    )
+  end
+
+  desc "Envia textos e screenshots do Bares - Agenda de Boteco (com.agenda.boteco.client) para a App Store Connect"
+  lane :upload_client do
+    sync_store_assets!
+    upload_to_app_store(
+      api_key: asc_api_key,
+      app_identifier: "com.agenda.boteco.client",
+      metadata_path: "fastlane/metadata/mobile-client/ios",
+      screenshots_path: "fastlane/screenshots/mobile-client",
+      primary_category: "BUSINESS",
+      secondary_category: "FOOD_AND_DRINK",
+      copyright: "2026 Inovacode",
+      app_review_information: {
+        first_name: ENV.fetch("REVIEW_FIRST_NAME", "Equipe"),
+        last_name: ENV.fetch("REVIEW_LAST_NAME", "Inovacode"),
+        phone_number: require_env!("REVIEW_PHONE"),
+        email_address: ENV.fetch("REVIEW_EMAIL", "contato@inovacode.dev"),
+        demo_user: require_env!("REVIEW_CLIENT_EMAIL"),
+        demo_password: require_env!("REVIEW_CLIENT_PASSWORD"),
+        notes: File.read("metadata/mobile-client/ios/review_notes.txt")
+      },
+      skip_binary_upload: true,
+      skip_metadata: false,
+      skip_screenshots: false,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      force: true
+    )
+  end
+
+  desc "Envia ficha completa dos 2 apps na App Store Connect"
+  lane :upload_all do
+    upload_consumer
+    upload_client
+  end
+end

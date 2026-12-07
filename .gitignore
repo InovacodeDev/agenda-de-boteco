@@ -179,3 +179,9 @@ apps/mobile-client/android/
 
 # Local agent scratch (branch diffs, notes) — never committed.
 /.context/
+
+# Fastlane generated asset copies & reports (source of truth: docs/store-assets/)
+fastlane/metadata/**/images/
+fastlane/screenshots/
+fastlane/report.xml
+fastlane/Preview.html

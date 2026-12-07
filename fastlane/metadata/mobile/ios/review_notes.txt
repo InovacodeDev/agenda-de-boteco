@@ -1,0 +1,13 @@
+O login é OPCIONAL. Buscar, filtrar e ver bares, eventos e o mapa funciona sem conta.
+O login só é necessário para salvar favoritos e avaliar bares.
+
+Como o app usa login por código (OTP) sem senha, criamos um código fixo de teste para revisão:
+1. Toque na aba "Perfil" e em "Entrar" (ou toque em favoritar qualquer item).
+2. Escolha "Continuar com e-mail".
+3. Informe o e-mail: teste@gmail.com
+4. Toque em "Enviar código de acesso".
+5. Digite o código: 123456 e toque em "Entrar".
+
+LOCALIZAÇÃO: pedida apenas em primeiro plano ("When In Use") quando o usuário toca em "Perto de mim". Se recusar, o usuário escolhe a cidade manualmente sem bloqueio.
+EXCLUSÃO DE CONTA: disponível dentro do app em Perfil → Excluir conta.
+O app é gratuito, sem anúncios e sem compras no app.

@@ -13,11 +13,11 @@ Tudo está pronto para **copiar, colar e importar**: textos, respostas de formul
 
 | Informação | App 1 — Consumidor | App 2 — Dono do Bar |
 | :--- | :--- | :--- |
-| **Nome nas lojas** | `Agenda de Boteco` | `Agenda de Boteco Painel` |
+| **Nome nas lojas** | `Agenda de Boteco` | `Bares - Agenda de Boteco` |
 | **Para quem é** | Pessoas procurando bares, botecos e música ao vivo | Donos de bares e estabelecimentos parceiros |
 | **Pasta no projeto** | `apps/mobile` | `apps/mobile-client` |
 | **Identificador (Bundle ID / Package)** | `com.agenda.boteco` | `com.agenda.boteco.client` |
-| **Versão atual no código** | `0.3.7` | `0.1.7` |
+| **Versão atual no código** | `0.3.8` | `0.1.8` |
 | **Login** | Opcional (Google, Apple ou código por e-mail) | Obrigatório (E-mail + senha, Google ou Apple) |
 | **Preço / Anúncios** | Gratuito, sem anúncios, sem compras no app | Gratuito, sem anúncios, sem compras no app |
 | **Link da Política de Privacidade** | `https://agendadeboteco.com/app/privacy` | `https://agendadeboteco.com/client/privacy` |
@@ -54,7 +54,7 @@ Todas as imagens obrigatórias já foram geradas, revisadas e salvas na pasta [`
 
 > **Ícone na App Store:** você **não** precisa fazer upload manual do ícone na Apple. A App Store pega automaticamente o arquivo `apps/mobile/assets/icon.png` (`1024 × 1024 px`, sem transparência) que já está embutido no app.
 
-### App 2 — `Agenda de Boteco Painel` (`docs/store-assets/agenda-de-boteco-painel/`)
+### App 2 — `Bares - Agenda de Boteco` (`docs/store-assets/agenda-de-boteco-painel/`)
 
 | Onde importar na loja | Pasta / Arquivo pronto | Dimensão e formato | Qtd. |
 | :--- | :--- | :--- | :---: |
@@ -65,7 +65,15 @@ Todas as imagens obrigatórias já foram geradas, revisadas e salvas na pasta [`
 | **App Store** → Capturas iPhone 6.9" *(cobre todos os iPhones)* | [`docs/store-assets/agenda-de-boteco-painel/app-store/iphone-6.9/`](./store-assets/agenda-de-boteco-painel/app-store/iphone-6.9/) (`01` a `04`) | `1320 × 2868 px` (PNG 24-bit, sem alfa) | 4 |
 | **App Store** → Capturas iPad 13" *(obrigatório: `supportsTablet: true`)* | [`docs/store-assets/agenda-de-boteco-painel/app-store/ipad-13/`](./store-assets/agenda-de-boteco-painel/app-store/ipad-13/) (`01` a `04`) | `2064 × 2752 px` (PNG 24-bit, sem alfa) | 4 |
 
-> **Dica de aparência:** os dois apps hoje usam a mesma logo base em `icon.png`. Se futuramente você quiser um ícone visualmente diferente no `Agenda de Boteco Painel` (por exemplo com fundo escuro ou selo "Painel"), basta trocar `apps/mobile-client/assets/icon.png` (`1024×1024` sem transparência) e atualizar o `icone-512x512.png` correspondente.
+> **Dica de fidelidade máxima (Apple Guideline 2.3.3):** as 36 imagens prontas foram reconstruídas a partir das telas reais do código. Se você quiser usar **prints tirados diretamente no seu celular físico** com dados reais de produção, basta salvar os 4 prints em `docs/store-assets/agenda-de-boteco/raw/01.png`..`04.png` (e/ou `agenda-de-boteco-painel/raw/01.png`..`04.png`) e rodar:
+>
+> ```bash
+> python3 scripts/store/generate-store-assets.py
+> ```
+>
+> O script emoldura automaticamente seus prints reais nos 4 tamanhos obrigatórios (Celular Play, Tablet Play, iPhone 6.9" e iPad 13") sem transparência.
+
+> **Dica de aparência:** os dois apps hoje usam a mesma logo base em `icon.png`. Se futuramente você quiser um ícone visualmente diferente no `Bares - Agenda de Boteco` (por exemplo com fundo escuro ou selo "Painel"), basta trocar `apps/mobile-client/assets/icon.png` (`1024×1024` sem transparência) e rodar `python3 scripts/store/generate-store-assets.py`.
 
 ---
 
@@ -110,16 +118,16 @@ Os revisores da Apple e do Google precisam testar os aplicativos por dentro. Ele
    - **Código:** `123456`
 5. Pronto: sempre que o revisor digitar `teste@gmail.com` e o código `123456`, ele entra no app sem precisar abrir caixa de entrada.
 
-#### B) Conta de teste do App 2 (`Agenda de Boteco Painel` — login obrigatório com e-mail e senha)
+#### B) Conta de teste do App 2 (`Bares - Agenda de Boteco` — login obrigatório com e-mail e senha)
 
-1. Abra o próprio app **Agenda de Boteco Painel** (ou `https://agendadeboteco.com/client/login`) apontando para **produção**.
+1. Abra o próprio app **Bares - Agenda de Boteco** (ou `https://agendadeboteco.com/client/login`) apontando para **produção**.
 2. Clique em **Criar conta** e cadastre um e-mail dedicado para revisão, por exemplo: `revisor-painel@inovacode.dev`, criando uma senha segura (guarde no seu gerenciador de senhas).
 3. Conclua o cadastro de um **estabelecimento de demonstração** (ex.: *Boteco Demonstração*, em Florianópolis) e cadastre **1 ou 2 eventos publicados** (ou em rascunho) nesse bar.
 4. Deixe essa conta ativa durante toda a revisão da Apple e do Google. Assim, ao entrar, o revisor vê Dashboard, Eventos, Artistas, Perfil e Métricas funcionando de verdade.
 
 ### Passo 0.4 — Configurar o Firebase (`google-services.json`) para push do App 2 no Android
 
-O **App 2 (`Agenda de Boteco Painel`)** envia notificações push. No Android, o Google exige um arquivo chamado `google-services.json` (do Firebase).
+O **App 2 (`Bares - Agenda de Boteco`)** envia notificações push. No Android, o Google exige um arquivo chamado `google-services.json` (do Firebase).
 
 1. Acesse `https://console.firebase.google.com` e crie (ou abra) o projeto **Agenda de Boteco**.
 2. Clique em **Adicionar app → Android**.
@@ -170,7 +178,7 @@ cd apps/mobile
 pnpm dlx eas-cli@latest build --platform all --profile production
 cd ../..
 
-# App 2 — Agenda de Boteco Painel (Android .aab + iOS .ipa)
+# App 2 — Bares - Agenda de Boteco (Android .aab + iOS .ipa)
 cd apps/mobile-client
 pnpm dlx eas-cli@latest build --platform all --profile production
 cd ../..
@@ -367,7 +375,7 @@ Agora **importe as imagens prontas** da pasta `docs/store-assets/agenda-de-botec
 2. Em **Países/regiões**, clique em **Adicionar países** e marque **Brasil**.
 3. Clique em **Criar nova versão**.
 4. Na área **App Bundles**, clique em **Fazer upload** e arraste o arquivo **`.aab`** do App 1 baixado no Passo 0.6.
-5. **Nome da versão:** `0.3.7 (1)` *(ou o número de versão exibido automaticamente)*.
+5. **Nome da versão:** `0.3.8 (1)` *(ou o número de versão exibido automaticamente)*.
 6. **Notas da versão (`pt-BR`):**
 
 ```txt
@@ -434,7 +442,7 @@ https://agendadeboteco.com/app/privacy
 
 5. Clique em **Publicar** na seção de Privacidade. *(Como nenhum dado é usado para Tracking, o app NÃO precisa do popup de App Tracking Transparency / ATT.)*
 
-#### Passo 4: Preencher a ficha da versão (`1.0` / `0.3.7`)
+#### Passo 4: Preencher a ficha da versão (`1.0` / `0.3.8`)
 
 No menu esquerdo, clique em **iOS App → Preparar para envio**:
 
@@ -525,7 +533,7 @@ O app é gratuito, sem anúncios e sem compras no app.
 
 ---
 
-## 5. Parte 2 — Publicar o App 2: "Agenda de Boteco Painel" (Dono do Bar)
+## 5. Parte 2 — Publicar o App 2: "Bares - Agenda de Boteco" (Dono do Bar)
 
 > **Diferenças importantes em relação ao App 1:**
 > - Este app é voltado para **donos de bares/estabelecimentos** gerenciarem eventos, perfil, cardápio, artistas e métricas.
@@ -539,7 +547,7 @@ No Google Play Console, clique em **Todos os apps → Criar app**:
 
 #### Passo 1: Criar o aplicativo
 
-- **Nome do app:** `Agenda de Boteco Painel`
+- **Nome do app:** `Bares - Agenda de Boteco`
 - **Idioma padrão:** `Português (Brasil)`
 - **App ou jogo:** `App`
 - **Gratuito ou pago:** `Gratuito`
@@ -633,8 +641,10 @@ Na lista de **Tipos de dados**, marque **EXATAMENTE** os 6 tipos abaixo (**NÃO 
 **Nome do app (máx. 30 caracteres):**
 
 ```txt
-Agenda de Boteco Painel
+Bares - Agenda de Boteco
 ```
+
+*(24 caracteres — cabe no limite de 30 caracteres do Google Play e da App Store e diferencia o ícone na tela inicial do celular do app consumidor `Agenda de Boteco`.)*
 
 **Descrição breve (máx. 80 caracteres):**
 
@@ -645,7 +655,7 @@ Gerencie a agenda de eventos, perfil, cardápio e músicos do seu bar ou boteco.
 **Descrição completa (máx. 4000 caracteres):**
 
 ```txt
-O Agenda de Boteco Painel é o aplicativo oficial para donos de bares, botecos, pubs e casas de show divulgarem sua programação direto no Agenda de Boteco.
+O app Bares - Agenda de Boteco é o aplicativo oficial para donos de bares, botecos, pubs e casas de show divulgarem sua programação direto no Agenda de Boteco.
 
 TUDO O QUE VOCÊ FAZ PELO CELULAR OU TABLET
 
@@ -673,11 +683,11 @@ Agora **importe as imagens prontas** da pasta `docs/store-assets/agenda-de-botec
 
 1. Selecione o país **Brasil**.
 2. Crie a nova versão e faça upload manual do arquivo **`.aab`** do App 2 (`apps/mobile-client`).
-3. **Nome da versão:** `0.1.7 (1)`.
+3. **Nome da versão:** `0.1.8 (1)`.
 4. **Notas da versão (`pt-BR`):**
 
 ```txt
-Primeira versão do Agenda de Boteco Painel: cadastre e gerencie eventos do seu estabelecimento, atualize perfil e cardápio, descubra músicos da sua região e acompanhe as métricas dos seus eventos.
+Primeira versão do app Bares - Agenda de Boteco: cadastre e gerencie eventos do seu estabelecimento, atualize perfil e cardápio, descubra músicos da sua região e acompanhe as métricas dos seus eventos.
 ```
 
 5. Salve e clique em **Enviar para revisão**.
@@ -691,7 +701,7 @@ No App Store Connect (`https://appstoreconnect.apple.com`), clique em **Apps →
 #### Passo 1: Criar o registro do app
 
 - **Plataformas:** `iOS`
-- **Nome:** `Agenda de Boteco Painel`
+- **Nome:** `Bares - Agenda de Boteco`
 - **Idioma principal:** `Português (Brasil)`
 - **Bundle ID:** selecione `com.agenda.boteco.client`
 - **SKU:** `agenda-de-boteco-painel-ios`
@@ -750,7 +760,7 @@ Gerencie a agenda de eventos, perfil, cardápio, artistas e métricas do seu bar
 - **Descrição (máx. 4000 caracteres):**
 
 ```txt
-O Agenda de Boteco Painel é o aplicativo oficial para donos de bares, botecos, pubs e casas de show divulgarem sua programação direto no Agenda de Boteco.
+O app Bares - Agenda de Boteco é o aplicativo oficial para donos de bares, botecos, pubs e casas de show divulgarem sua programação direto no Agenda de Boteco.
 
 TUDO O QUE VOCÊ FAZ PELO CELULAR OU IPAD
 
@@ -817,17 +827,58 @@ Assim que o **App 1 (`Agenda de Boteco`)** aparecer publicado nas lojas:
 2. Copie a URL da página do app na App Store (`https://apps.apple.com/br/app/id<SEU_APPLE_ID>`).
 3. Peça para atualizar essas duas URLs no arquivo `packages/core/src/config/stores.ts` (hoje estão como `'#'`). Assim os botões "Baixar na App Store" e "Baixar no Google Play" da landing page passam a funcionar.
 
-### 6.2 Ativar as atualizações 100% automáticas no GitHub
+### 6.2 Ativar as atualizações 100% automáticas no GitHub (Teste Interno e Produção)
 
-Depois do **1º envio manual** feito acima, o projeto já tem um robô configurado em `.github/workflows/deploy.yml`.
+Depois do **1º envio manual** feito acima, o projeto já tem um robô configurado em `.github/workflows/deploy.yml` para **dois canais**:
 
-1. No GitHub do repositório → **Settings → Secrets and variables → Actions → Variables**, cadastre os dois números de **Apple ID** anotados nos Passos 4.2 e 5.2:
+- **`git push` em `alfa`:** envia automaticamente para **Google Play Teste Interno (`internal`)** e **Apple TestFlight**.
+- **`git push` em `release`:** envia automaticamente para **Google Play Produção** e **Apple App Store**.
+
+1. No GitHub do repositório → **Settings → Secrets and variables → Actions → Variables**, confirme os dois números de **Apple ID** anotados nos Passos 4.2 e 5.2:
    - `ASC_APP_ID` = Apple ID numérico do **Agenda de Boteco**
-   - `ASC_APP_ID_CLIENT` = Apple ID numérico do **Agenda de Boteco Painel**
+   - `ASC_APP_ID_CLIENT` = Apple ID numérico do **Bares - Agenda de Boteco**
 2. A partir daí, para lançar novas versões no futuro:
-   - Aumente o número da versão em `apps/mobile/package.json` (ou `apps/mobile-client/package.json`) e faça merge/push na branch `release`.
+   - Aumente o número da versão em `apps/mobile/package.json` (ou `apps/mobile-client/package.json`) e faça merge/push na branch `alfa` (Teste Interno) ou `release` (Produção).
    - Se a mudança for só de tela/JavaScript, o robô publica uma **atualização OTA** em poucos minutos (sem esperar revisão das lojas!).
    - Se houver mudança nativa (novo plugin ou ícone), o robô gera o build novo no EAS e já envia direto para as duas lojas.
+
+### 6.3 Subir todas as 36 imagens e textos automaticamente com Fastlane
+
+Depois de criar os 2 apps nas lojas (e fazer o 1º upload manual do `.aab` na Google Play), você **não precisa arrastar 36 arquivos nem copiar textos à mão**. O projeto já vem configurado em `fastlane/Fastfile`:
+
+#### Google Play (Android)
+
+```bash
+export GOOGLE_PLAY_JSON_KEY_FILE="$HOME/caminho/para/play-service-account.json"
+
+# App 1 (Agenda de Boteco)
+fastlane android upload_consumer
+
+# App 2 (Bares - Agenda de Boteco)
+fastlane android upload_client
+
+# Ou os dois de uma vez:
+fastlane android upload_all
+```
+
+#### App Store Connect (iPhone e iPad)
+
+```bash
+export ASC_KEY_ID="SEU_KEY_ID"
+export ASC_ISSUER_ID="SEU_ISSUER_ID"
+export ASC_KEY_FILEPATH="$HOME/caminho/para/AuthKey_XXXXXXXXXX.p8"
+export REVIEW_PHONE="+5548999999999"
+
+# App 1 (Agenda de Boteco)
+fastlane ios upload_consumer
+
+# App 2 (Bares - Agenda de Boteco) — informe a conta demo criada no Passo 0.3B
+export REVIEW_CLIENT_EMAIL="revisor-painel@inovacode.dev"
+export REVIEW_CLIENT_PASSWORD="SENHA_DA_CONTA_DEMO"
+fastlane ios upload_client
+```
+
+> O Fastlane sincroniza automaticamente as 36 imagens de `docs/store-assets/` antes de enviar e deixa `submit_for_review: false` no iOS para você conferir no painel antes de clicar em **Enviar para revisão**.
 
 ---
 

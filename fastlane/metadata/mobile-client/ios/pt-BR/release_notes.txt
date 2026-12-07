@@ -1,0 +1,1 @@
+Primeira versão do app Bares - Agenda de Boteco: cadastre e gerencie eventos do seu estabelecimento, atualize perfil e cardápio, descubra músicos da sua região e acompanhe os resultados dos seus eventos.
