@@ -28,7 +28,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   return {
     ...config,
-    name: 'Agenda de Boteco Painel',
+    name: 'Bares - Agenda de Boteco',
     slug: 'agenda-de-boteco-client',
     version,
     runtimeVersion: {

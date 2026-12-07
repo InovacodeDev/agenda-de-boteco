@@ -179,16 +179,14 @@ jobs:
 
       - name: Determine EAS Channel Profile
         run: |
-          # alfa = preview (build sem submissão). release = produção nas lojas.
-          # beta está pausado e nem dispara este workflow.
           if [ "${{ github.ref_name }}" = "alfa" ]; then
             echo "CHANNEL_PROFILE=alfa" >> "$GITHUB_ENV"
             echo "EAS_ENVIRONMENT=preview" >> "$GITHUB_ENV"
-            echo "SUBMIT_TO_STORES=false" >> "$GITHUB_ENV"
+            echo "SUBMIT_TO_STORES=true" >> "$GITHUB_ENV"
           elif [ "${{ github.ref_name }}" = "beta" ]; then
             echo "CHANNEL_PROFILE=beta" >> "$GITHUB_ENV"
             echo "EAS_ENVIRONMENT=preview" >> "$GITHUB_ENV"
-            echo "SUBMIT_TO_STORES=false" >> "$GITHUB_ENV"
+            echo "SUBMIT_TO_STORES=true" >> "$GITHUB_ENV"
           else
             echo "CHANNEL_PROFILE=production" >> "$GITHUB_ENV"
             echo "EAS_ENVIRONMENT=production" >> "$GITHUB_ENV"
@@ -215,21 +213,45 @@ jobs:
             exit "$rc"
           fi
 
-      - name: Build (and submit to stores on release only)
+      - name: Build and submit to stores
         if: steps.ota.outputs.needs_native_build == 'true'
         run: |
-          set -o pipefail
-          submit_args=()
-          if [ "$SUBMIT_TO_STORES" = "true" ]; then
-            submit_args+=(--auto-submit-with-profile "$CHANNEL_PROFILE")
+          set -euo pipefail
+          if [ "$SUBMIT_TO_STORES" != "true" ]; then
+            pnpm --filter "@agenda/${{ matrix.app }}" exec eas build \
+              --platform all \
+              --profile "$CHANNEL_PROFILE" \
+              --non-interactive \
+              --no-wait \
+              --json | tee "$RUNNER_TEMP/eas-build.json"
+          elif [[ "${ASC_APP_ID:-}" =~ ^[0-9]+$ ]]; then
+            pnpm --filter "@agenda/${{ matrix.app }}" exec eas build \
+              --platform all \
+              --profile "$CHANNEL_PROFILE" \
+              --auto-submit-with-profile "$CHANNEL_PROFILE" \
+              --non-interactive \
+              --no-wait \
+              --json | tee "$RUNNER_TEMP/eas-build.json"
+          else
+            # NOTE: evita falhar o build iOS enquanto ASC_APP_ID_CLIENT ainda está com placeholder.
+            echo "::warning::ASC_APP_ID inválido ('${ASC_APP_ID:-vazio}') para ${{ matrix.app }} — iOS será buildado sem auto-submit; Android segue com auto-submit."
+            pnpm --filter "@agenda/${{ matrix.app }}" exec eas build \
+              --platform android \
+              --profile "$CHANNEL_PROFILE" \
+              --auto-submit-with-profile "$CHANNEL_PROFILE" \
+              --non-interactive \
+              --no-wait \
+              --json > "$RUNNER_TEMP/eas-build-android.json"
+            pnpm --filter "@agenda/${{ matrix.app }}" exec eas build \
+              --platform ios \
+              --profile "$CHANNEL_PROFILE" \
+              --non-interactive \
+              --no-wait \
+              --json > "$RUNNER_TEMP/eas-build-ios.json"
+            jq -s 'map(if type == "array" then . else [.] end) | add' \
+              "$RUNNER_TEMP/eas-build-android.json" \
+              "$RUNNER_TEMP/eas-build-ios.json" | tee "$RUNNER_TEMP/eas-build.json"
           fi
-          pnpm --filter "@agenda/${{ matrix.app }}" exec eas build \
-            --platform all \
-            --profile "$CHANNEL_PROFILE" \
-            "${submit_args[@]}" \
-            --non-interactive \
-            --no-wait \
-            --json | tee "$RUNNER_TEMP/eas-build.json"
 
       - name: Register native build in ota_native_builds
         if: steps.ota.outputs.needs_native_build == 'true'
@@ -278,7 +300,13 @@ jobs:
                 "$RUNNER_TEMP/eas-build.json"
               echo ""
               if [ "$SUBMIT_TO_STORES" = "true" ]; then
-                echo "Acompanhe o build e o auto-submit no [dashboard do EAS](https://expo.dev/builds)."
+                if [ "$CHANNEL_PROFILE" = "alfa" ]; then
+                  echo "🚀 Auto-submit ativo para **Play Teste Interno** e **TestFlight** ([dashboard do EAS](https://expo.dev/builds))."
+                elif [ "$CHANNEL_PROFILE" = "beta" ]; then
+                  echo "🚀 Auto-submit ativo para **Play Beta** e **TestFlight** ([dashboard do EAS](https://expo.dev/builds))."
+                else
+                  echo "🚀 Auto-submit ativo para **Google Play Produção** e **App Store** ([dashboard do EAS](https://expo.dev/builds))."
+                fi
               else
                 echo "🔍 Build de **preview** — nenhuma submissão às lojas neste canal."
               fi
